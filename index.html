@@ -13,7 +13,7 @@
 </head>
 <body>
   <div id="app">
-    <div id="canvas-wrap" aria-label="3D Subway Surf Oyunu"></div>
+    <canvas id="game-canvas" aria-label="2D Subway Surf Oyunu"></canvas>
 
     <!-- In-Game Top HUD (Single-row, mobile-safe) -->
     <header id="hud" class="hidden">
@@ -76,7 +76,7 @@
     <!-- Title & 3-Character Selector Overlay (Transparent center so live 3D preview shines!) -->
     <section id="title-overlay" class="title-overlay">
       <div class="title-top">
-        <div class="arcade-badge">3D RAYLARDA KAÇIŞ • İSTANBUL &amp; ANKARA</div>
+        <div class="arcade-badge">2D RAYLARDA KAÇIŞ • İSTANBUL &amp; ANKARA</div>
         <h1 class="arcade-title">SUBWAY SURF<span class="arcade-sub">Taha, Hilal, İrem &amp; İki 🐱</span></h1>
         <div class="top-stats">
           <span class="stat-chip">🏆 Rekor: <strong id="title-best">0</strong></span>
@@ -173,9 +173,7 @@
     </section>
   </div>
 
-  <script src="lib/three.min.js"></script>
   <script src="audio.js"></script>
-  <script src="characters.js"></script>
   <script src="game.js"></script>
 </body>
 </html>

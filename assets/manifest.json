@@ -1,8 +1,287 @@
 {
   "game": "Subway Surf: Taha, Hilal, İrem & İki",
-  "version": "1.0.0",
-  "lib": {
-    "three": "lib/three.min.js"
+  "version": "2.0.0",
+  "renderer": "2D Canvas (2.5D perspective)",
+  "sprites": {
+    "taha": {
+      "path": "assets/sprites/taha_sheet.png",
+      "width": 1024,
+      "height": 512,
+      "cols": 4,
+      "rows": 2,
+      "cellWidth": 256,
+      "cellHeight": 256,
+      "footY": 235,
+      "facing": "right",
+      "animations": {
+        "run": {
+          "row": 0,
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        "idle": {
+          "row": 1,
+          "frames": [
+            0
+          ]
+        },
+        "jump": {
+          "row": 1,
+          "frames": [
+            1
+          ]
+        },
+        "dash": {
+          "row": 1,
+          "frames": [
+            2
+          ]
+        },
+        "celebrate": {
+          "row": 1,
+          "frames": [
+            3
+          ]
+        }
+      }
+    },
+    "hilal": {
+      "path": "assets/sprites/hilal_sheet.png",
+      "width": 1024,
+      "height": 512,
+      "cols": 4,
+      "rows": 2,
+      "cellWidth": 256,
+      "cellHeight": 256,
+      "footY": 235,
+      "facing": "right",
+      "animations": {
+        "run": {
+          "row": 0,
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        "idle": {
+          "row": 1,
+          "frames": [
+            0
+          ]
+        },
+        "jump": {
+          "row": 1,
+          "frames": [
+            1
+          ]
+        },
+        "twirl": {
+          "row": 1,
+          "frames": [
+            2
+          ]
+        },
+        "celebrate": {
+          "row": 1,
+          "frames": [
+            3
+          ]
+        }
+      }
+    },
+    "hilal_grad": {
+      "path": "assets/sprites/hilal_grad_sheet.png",
+      "width": 1024,
+      "height": 512,
+      "cols": 4,
+      "rows": 2,
+      "cellWidth": 256,
+      "cellHeight": 256,
+      "footY": 235,
+      "facing": "right",
+      "animations": {
+        "run": {
+          "row": 0,
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        "idle": {
+          "row": 1,
+          "frames": [
+            0
+          ]
+        },
+        "jump": {
+          "row": 1,
+          "frames": [
+            1
+          ]
+        },
+        "twirl": {
+          "row": 1,
+          "frames": [
+            2
+          ]
+        },
+        "celebrate": {
+          "row": 1,
+          "frames": [
+            3
+          ]
+        }
+      }
+    },
+    "irem": {
+      "path": "assets/sprites/irem_sheet.png",
+      "width": 1024,
+      "height": 256,
+      "cols": 4,
+      "rows": 1,
+      "cellWidth": 256,
+      "cellHeight": 256,
+      "footY": 235,
+      "animations": {
+        "idle": {
+          "row": 0,
+          "frames": [
+            0
+          ]
+        },
+        "wave": {
+          "row": 0,
+          "frames": [
+            1
+          ]
+        },
+        "coffeeToss": {
+          "row": 0,
+          "frames": [
+            2
+          ]
+        },
+        "sassy": {
+          "row": 0,
+          "frames": [
+            3
+          ]
+        }
+      }
+    },
+    "iki": {
+      "path": "assets/sprites/iki_sheet.png",
+      "width": 1024,
+      "height": 256,
+      "cols": 4,
+      "rows": 1,
+      "cellWidth": 256,
+      "cellHeight": 256,
+      "footY": 235,
+      "animations": {
+        "idle": {
+          "row": 0,
+          "frames": [
+            0
+          ]
+        },
+        "run": {
+          "row": 0,
+          "frames": [
+            1,
+            2
+          ]
+        },
+        "happy": {
+          "row": 0,
+          "frames": [
+            3
+          ]
+        }
+      }
+    },
+    "fiesta": {
+      "path": "assets/sprites/fiesta_sheet.png",
+      "width": 1024,
+      "height": 256,
+      "cols": 2,
+      "rows": 1,
+      "cellWidth": 512,
+      "cellHeight": 256,
+      "animations": {
+        "drive": {
+          "row": 0,
+          "frames": [
+            0
+          ]
+        },
+        "turbo": {
+          "row": 0,
+          "frames": [
+            1
+          ]
+        }
+      }
+    },
+    "items": {
+      "path": "assets/sprites/items_sheet.png",
+      "width": 512,
+      "height": 256,
+      "cols": 4,
+      "rows": 2,
+      "cellWidth": 128,
+      "cellHeight": 128,
+      "items": {
+        "coinFront": {
+          "row": 0,
+          "col": 0
+        },
+        "coinAngle": {
+          "row": 0,
+          "col": 1
+        },
+        "magnet": {
+          "row": 0,
+          "col": 2
+        },
+        "star2x": {
+          "row": 0,
+          "col": 3
+        },
+        "sneakers": {
+          "row": 1,
+          "col": 0
+        },
+        "energyOrb": {
+          "row": 1,
+          "col": 1
+        },
+        "gradCap": {
+          "row": 1,
+          "col": 2
+        },
+        "laughEmoji": {
+          "row": 1,
+          "col": 3
+        }
+      }
+    }
+  },
+  "backgrounds": {
+    "city_skyline": {
+      "path": "assets/bg/city_skyline.png",
+      "width": 1600,
+      "height": 900,
+      "horizonRatio": 0.35
+    }
   },
   "portraits": {
     "taha": {
@@ -37,20 +316,10 @@
       "width": 512,
       "height": 128
     },
-    "taha_jacket": {
-      "path": "assets/textures/taha_jacket.png",
-      "width": 256,
-      "height": 256
-    },
     "diploma": {
       "path": "assets/textures/diploma.png",
       "width": 256,
       "height": 128
-    },
-    "cat_fur_iki": {
-      "path": "assets/textures/cat_fur_iki.png",
-      "width": 256,
-      "height": 256
     },
     "train_side_red": {
       "path": "assets/textures/train_side_red.png",
@@ -71,17 +340,6 @@
       "path": "assets/textures/train_front.png",
       "width": 256,
       "height": 256
-    },
-    "track_ground": {
-      "path": "assets/textures/track_ground.png",
-      "width": 512,
-      "height": 512,
-      "seamlessVertical": true,
-      "laneUs": [
-        0.16666666666666666,
-        0.5,
-        0.8333333333333334
-      ]
     },
     "barrier_stripe": {
       "path": "assets/textures/barrier_stripe.png",
