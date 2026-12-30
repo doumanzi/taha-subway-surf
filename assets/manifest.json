@@ -1,0 +1,97 @@
+{
+  "game": "Subway Surf: Taha, Hilal, İrem & İki",
+  "version": "1.0.0",
+  "lib": {
+    "three": "lib/three.min.js"
+  },
+  "portraits": {
+    "taha": {
+      "path": "assets/portraits/taha.png",
+      "width": 256,
+      "height": 256
+    },
+    "hilal": {
+      "path": "assets/portraits/hilal.png",
+      "width": 256,
+      "height": 256
+    },
+    "irem": {
+      "path": "assets/portraits/irem.png",
+      "width": 256,
+      "height": 256
+    },
+    "iki": {
+      "path": "assets/portraits/iki.png",
+      "width": 256,
+      "height": 256
+    },
+    "fiesta": {
+      "path": "assets/portraits/fiesta.png",
+      "width": 256,
+      "height": 256
+    }
+  },
+  "textures": {
+    "plate_06cba068": {
+      "path": "assets/textures/plate_06cba068.png",
+      "width": 512,
+      "height": 128
+    },
+    "taha_jacket": {
+      "path": "assets/textures/taha_jacket.png",
+      "width": 256,
+      "height": 256
+    },
+    "diploma": {
+      "path": "assets/textures/diploma.png",
+      "width": 256,
+      "height": 128
+    },
+    "cat_fur_iki": {
+      "path": "assets/textures/cat_fur_iki.png",
+      "width": 256,
+      "height": 256
+    },
+    "train_side_red": {
+      "path": "assets/textures/train_side_red.png",
+      "width": 512,
+      "height": 256
+    },
+    "train_side_blue": {
+      "path": "assets/textures/train_side_blue.png",
+      "width": 512,
+      "height": 256
+    },
+    "train_side_teal": {
+      "path": "assets/textures/train_side_teal.png",
+      "width": 512,
+      "height": 256
+    },
+    "train_front": {
+      "path": "assets/textures/train_front.png",
+      "width": 256,
+      "height": 256
+    },
+    "track_ground": {
+      "path": "assets/textures/track_ground.png",
+      "width": 512,
+      "height": 512,
+      "seamlessVertical": true,
+      "laneUs": [
+        0.16666666666666666,
+        0.5,
+        0.8333333333333334
+      ]
+    },
+    "barrier_stripe": {
+      "path": "assets/textures/barrier_stripe.png",
+      "width": 256,
+      "height": 128
+    },
+    "building_facade": {
+      "path": "assets/textures/building_facade.png",
+      "width": 512,
+      "height": 512
+    }
+  }
+}

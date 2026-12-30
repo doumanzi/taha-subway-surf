@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#14234a" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%9A%87%3C/text%3E%3C/svg%3E" />
+  <title>Subway Surf: Taha, Hilal, İrem &amp; İki</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <div id="canvas-wrap" aria-label="3D Subway Surf Oyunu"></div>
+
+    <!-- In-Game Top HUD (Single-row, mobile-safe) -->
+    <header id="hud" class="hidden">
+      <div class="hud-left">
+        <div class="hud-pill score-pill">
+          <span id="hud-mult" class="mult-badge">x1</span>
+          <span id="hud-score">000000</span>
+        </div>
+        <div class="hud-pill coin-pill">
+          <span class="coin-dot">🪙</span>
+          <span id="hud-coins">0</span>
+        </div>
+      </div>
+
+      <div class="hud-right">
+        <div class="hud-pill chaser-pill" id="hud-chaser-pill">
+          <span class="chaser-label">Kovalayan:</span>
+          <strong id="hud-chaser-name">Hilal &amp; İki 🐱</strong>
+        </div>
+        <button id="btn-mute" class="icon-btn" aria-label="Ses">🔊</button>
+        <button id="btn-pause" class="icon-btn" aria-label="Duraklat">⏸</button>
+      </div>
+    </header>
+
+    <!-- Active Pickups Bar -->
+    <div id="pickups-bar" class="pickups-bar hidden"></div>
+
+    <!-- Special Power Banner -->
+    <div id="power-banner" class="power-banner hidden">
+      <span id="power-banner-text">🚗 06 CBA 068 FİESTA TURBO!</span>
+    </div>
+
+    <!-- İrem Comic Joke Bubble (during İrem Special Power) -->
+    <aside id="joke-bubble" class="joke-bubble hidden" aria-live="polite">
+      <img src="assets/portraits/irem.png" alt="İrem" onerror="this.style.display='none'" />
+      <div class="joke-bubble-body">
+        <div class="joke-title">İREM'İN EFSANE ŞAKASI 😂</div>
+        <p id="joke-bubble-text"></p>
+      </div>
+    </aside>
+
+    <!-- Stumble Warning Flash -->
+    <div id="stumble-flash" class="stumble-flash hidden"></div>
+
+    <!-- In-Game Bottom Special Power Button + Subtle Controls -->
+    <div id="game-controls" class="game-controls hidden">
+      <div class="swipe-hint" id="swipe-hint">Kaydır / ←→↑↓ • Çift Dokun / Space: Özel Güç</div>
+      <button id="btn-power" class="power-btn ready" aria-label="Özel Güç">
+        <div class="power-fill" id="power-fill"></div>
+        <div class="power-inner">
+          <span class="power-icon" id="power-icon">🚗</span>
+          <div class="power-meta">
+            <strong id="power-btn-title">ÖZEL GÜÇ</strong>
+            <small id="power-btn-sub">HAZIR! (SPACE)</small>
+          </div>
+        </div>
+      </button>
+    </div>
+
+    <!-- Title & 3-Character Selector Overlay (Transparent center so live 3D preview shines!) -->
+    <section id="title-overlay" class="title-overlay">
+      <div class="title-top">
+        <div class="arcade-badge">3D RAYLARDA KAÇIŞ • İSTANBUL &amp; ANKARA</div>
+        <h1 class="arcade-title">SUBWAY SURF<span class="arcade-sub">Taha, Hilal, İrem &amp; İki 🐱</span></h1>
+        <div class="top-stats">
+          <span class="stat-chip">🏆 Rekor: <strong id="title-best">0</strong></span>
+          <span class="stat-chip">🪙 Altın: <strong id="title-total-coins">0</strong></span>
+        </div>
+      </div>
+
+      <div class="title-bottom">
+        <div class="chaser-preview-bar" id="chaser-preview-bar">
+          <img id="preview-chaser-img" src="assets/portraits/hilal.png" alt="Kovalayan" onerror="this.style.display='none'" />
+          <img src="assets/portraits/iki.png" alt="İki" onerror="this.style.display='none'" />
+          <span id="preview-chaser-text">Kovalayanlar: <strong>Hilal + Kedi İki 🐱</strong></span>
+        </div>
+
+        <div class="char-grid" role="radiogroup" aria-label="Karakter Seçimi">
+          <button class="char-card selected" data-char="taha">
+            <div class="char-portraits">
+              <img class="char-face" src="assets/portraits/taha.png" alt="Taha" onerror="this.style.display='none'" />
+              <img class="char-power-badge" src="assets/portraits/fiesta.png" alt="Fiesta" onerror="this.style.display='none'" />
+            </div>
+            <div class="char-info">
+              <strong>Taha</strong>
+              <span class="char-power">🚗 06 CBA 068 Fiesta Turbo</span>
+              <small>Trenleri parçala, turbo hız!</small>
+            </div>
+          </button>
+
+          <button class="char-card" data-char="hilal">
+            <div class="char-portraits">
+              <img class="char-face" src="assets/portraits/hilal.png" alt="Hilal" onerror="this.style.display='none'" />
+              <span class="char-power-emoji">🎓</span>
+            </div>
+            <div class="char-info">
+              <strong>Hilal</strong>
+              <span class="char-power">🏆 Okul 1.si Mezuniyet</span>
+              <small>Cübbe, diploma, 2x puan &amp; zırh!</small>
+            </div>
+          </button>
+
+          <button class="char-card" data-char="irem">
+            <div class="char-portraits">
+              <img class="char-face" src="assets/portraits/irem.png" alt="İrem" onerror="this.style.display='none'" />
+              <span class="char-power-emoji">😂</span>
+            </div>
+            <div class="char-info">
+              <strong>İrem</strong>
+              <span class="char-power">🤣 Efsane Şaka Bombası</span>
+              <small>Herkesi güldür, rayları aç!</small>
+            </div>
+          </button>
+        </div>
+
+        <div class="play-row">
+          <button id="btn-play" class="btn-play">KOŞMAYA BAŞLA! ▶</button>
+        </div>
+        <div class="controls-mini">
+          Klavye: ←→/AD Şerit • ↑/W Zıpla • ↓/S Yuvarlan • Space/E Özel Güç • Mobil: Kaydır &amp; Çift Dokun
+        </div>
+      </div>
+    </section>
+
+    <!-- Pause Overlay -->
+    <section id="pause-overlay" class="modal-overlay hidden">
+      <div class="modal-card">
+        <div class="arcade-badge">MOLA</div>
+        <h2>Oyun Duraklatıldı</h2>
+        <div class="modal-actions">
+          <button id="btn-resume" class="btn-play btn-sm">Devam Et ▶</button>
+          <button id="btn-pause-menu" class="btn-secondary">Karakter Seç</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Game Over ("Yakalandın!") Overlay -->
+    <section id="gameover-overlay" class="modal-overlay hidden">
+      <div class="modal-card gameover-card">
+        <div class="arcade-badge caught-badge">YAKALANDIN! 🚨</div>
+        <h2 id="gameover-title">Hilal ve İki seni yakaladı!</h2>
+        <div class="caught-portraits">
+          <img id="gameover-chaser-img" src="assets/portraits/hilal.png" alt="Kovalayan" onerror="this.style.display='none'" />
+          <span class="caught-plus">+</span>
+          <img src="assets/portraits/iki.png" alt="İki" onerror="this.style.display='none'" />
+        </div>
+        <div class="gameover-stats">
+          <div class="go-stat"><span>SKOR</span><strong id="go-score">0</strong></div>
+          <div class="go-stat"><span>ALTIN</span><strong id="go-coins">0</strong></div>
+          <div class="go-stat"><span>REKOR</span><strong id="go-best">0</strong></div>
+        </div>
+        <div class="modal-actions">
+          <button id="btn-retry" class="btn-play btn-sm">Tekrar Koş ↻</button>
+          <button id="btn-go-menu" class="btn-secondary">Karakter Seç</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="lib/three.min.js"></script>
+  <script src="audio.js"></script>
+  <script src="characters.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
